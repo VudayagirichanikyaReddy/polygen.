@@ -1,3 +1,5 @@
+from providers.pollinations_provider import PollinationsProvider
+from providers.xai_provider import XAIProvider
 from providers.whisper_provider import GroqWhisperProvider
 from providers.json2video_provider import Json2VideoProvider
 import os, time
@@ -105,7 +107,6 @@ def get_providers() -> Dict[str, BaseProvider]:
         GeminiProvider(),
         StubProvider("OpenAI", "OPENAI_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"], "Audio": ["Speech to text", "Text to speech"], "Image": ["Image understanding", "Image generation"]}),
         StubProvider("Anthropic", "ANTHROPIC_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"], "Image": ["Image understanding"]}),
-        StubProvider("xAI", "XAI_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"]}),
         StubProvider("Mistral", "MISTRAL_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"]}),
         StubProvider("Cohere", "COHERE_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"]}),
         StubProvider("DeepSeek", "DEEPSEEK_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"]}),
