@@ -241,7 +241,7 @@ def render_metrics(res):
         ("Est. Cost", f"<b>${res.estimated_cost_usd:.6f}</b>"),
     ]
     body = "".join(f'<div class="metric"><span class="k">{k}</span>{v}</div>' for k, v in cells)
-st.markdown(f'<div class="metrics">{body}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="metrics">{body}</div>', unsafe_allow_html=True)
 
 @contextmanager
 def pipeline(title: str, detail: str):
