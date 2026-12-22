@@ -241,7 +241,7 @@ def render_metrics(res):
         ("Est. Cost", f"<b>${res.estimated_cost_usd:.6f}</b>"),
     ]
     body = "".join(f'<div class="metric"><span class="k">{k}</span>{v}</div>' for k, v in cells)
-    st.markdown(f'<div class="metrics">{body}</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="metrics">{body}</div>', unsafe_allow_html=True)
 
 @contextmanager
 def pipeline(title: str, detail: str):
@@ -480,3 +480,17 @@ with tab3:
         with st.expander(f"[{h['modality']} / {h['task']}] {h['provider']} — {h['model']}"):
             st.markdown(f"**Prompt:** {h['prompt']}")
             st.markdown(f"**Output:** {h['output']}")
+st.markdown("""
+<style>
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+[data-testid="stSidebar"] > div:first-child,
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarUserContent"] {
+    overflow-y: auto !important;
+    height: 100vh !important;
+}
+</style>
+""", unsafe_allow_html=True)
