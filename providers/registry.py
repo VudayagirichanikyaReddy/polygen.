@@ -1,3 +1,4 @@
+from providers.whisper_provider import GroqWhisperProvider
 from providers.json2video_provider import Json2VideoProvider
 import os, time
 from typing import List, Dict, Any
