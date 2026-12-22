@@ -235,8 +235,7 @@ def metric_value(value, unit: str = "") -> str:
         return f"""<b class="count" style="--to:{value}; --unit:'{unit}'" title="{text}" aria-label="{text}"></b>"""
     return f"<b>{html.escape(f'{value}{unit}')}</b>"
 
-def render_metrics(res)
-                save_run(modality, task, res, prompt):
+def render_metrics(res):
     cells = [
         ("Latency", metric_value(res.latency_ms, " ms")),
         ("Tokens / Units", metric_value(res.tokens_or_units)),
