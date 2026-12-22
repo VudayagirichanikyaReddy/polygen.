@@ -114,7 +114,7 @@ def get_providers() -> Dict[str, BaseProvider]:
         StubProvider("Runway", "RUNWAY_API_KEY", {"Video": ["Video generation"]}),
     ]
     return {
-        p.name: p for p in providers + [LiteLLMProvider(), RunwayProvider()]}
+        p.name: p for p in providers + [LiteLLMProvider(), RunwayProvider()] if p.name != "Runway"}
 
 
 class LiteLLMProvider(BaseProvider):
