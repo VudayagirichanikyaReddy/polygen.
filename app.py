@@ -495,24 +495,3 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 </style>
 """, unsafe_allow_html=True)
-
-
-with st.expander("🕘 Run History", expanded=False):
-    rows = load_runs(30)
-    if not rows:
-        st.caption("No runs saved yet.")
-    else:
-        if st.button("Clear history", key="clear_history_btn"):
-            clear_runs()
-            st.rerun()
-        for r in rows:
-            st.markdown(
-                f"**{r['timestamp']}** · `{r['modality']} / {r['task']}` · "
-                f"**{r['provider']}** (`{r['model']}`) · `{r['latency_ms']} ms`"
-            )
-            st.caption(f"Prompt: {r['prompt']}")
-            if r["modality"] == "Video" and r["output"].startswith("http"):
-                st.video(r["output"])
-            else:
-                st.code(r["output"], language=None)
-            st.divider()
