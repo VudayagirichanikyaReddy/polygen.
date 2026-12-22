@@ -1,5 +1,4 @@
 from providers.pollinations_provider import PollinationsProvider
-from providers.xai_provider import XAIProvider
 from providers.whisper_provider import GroqWhisperProvider
 from providers.json2video_provider import Json2VideoProvider
 import os, time
