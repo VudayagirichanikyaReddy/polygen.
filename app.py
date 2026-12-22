@@ -1,3 +1,4 @@
+from history_store import save_run, load_runs, clear_runs
 import html
 from contextlib import contextmanager
 import streamlit as st
@@ -234,7 +235,8 @@ def metric_value(value, unit: str = "") -> str:
         return f"""<b class="count" style="--to:{value}; --unit:'{unit}'" title="{text}" aria-label="{text}"></b>"""
     return f"<b>{html.escape(f'{value}{unit}')}</b>"
 
-def render_metrics(res):
+def render_metrics(res)
+                save_run(modality, task, res, prompt):
     cells = [
         ("Latency", metric_value(res.latency_ms, " ms")),
         ("Tokens / Units", metric_value(res.tokens_or_units)),
@@ -494,3 +496,24 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 </style>
 """, unsafe_allow_html=True)
+
+
+with st.expander("🕘 Run History", expanded=False):
+    rows = load_runs(30)
+    if not rows:
+        st.caption("No runs saved yet.")
+    else:
+        if st.button("Clear history", key="clear_history_btn"):
+            clear_runs()
+            st.rerun()
+        for r in rows:
+            st.markdown(
+                f"**{r['timestamp']}** · `{r['modality']} / {r['task']}` · "
+                f"**{r['provider']}** (`{r['model']}`) · `{r['latency_ms']} ms`"
+            )
+            st.caption(f"Prompt: {r['prompt']}")
+            if r["modality"] == "Video" and r["output"].startswith("http"):
+                st.video(r["output"])
+            else:
+                st.code(r["output"], language=None)
+            st.divider()
