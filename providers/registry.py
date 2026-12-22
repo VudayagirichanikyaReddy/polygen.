@@ -111,7 +111,6 @@ def get_providers() -> Dict[str, BaseProvider]:
         StubProvider("OpenRouter", "OPENROUTER_API_KEY", {"Text": ["Chat", "QA", "Translation", "Code help"]}),
         StubProvider("Hugging Face", "HUGGINGFACE_API_KEY", {"Text": ["Chat", "QA"], "Image": ["Image generation"], "Video": ["Video generation"]}),
         StubProvider("ElevenLabs", "ELEVENLABS_API_KEY", {"Audio": ["Text to speech", "Speech to text"]}),
-        StubProvider("Runway", "RUNWAY_API_KEY", {"Video": ["Video generation"]}),
     ]
     return {
         p.name: p for p in providers + [LiteLLMProvider(), RunwayProvider()] if p.name != "Runway"}
