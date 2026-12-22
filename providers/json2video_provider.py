@@ -18,9 +18,21 @@ class Json2VideoProvider(BaseProvider):
     def list_models(self, modality: str = "Video", task: str = "Video generation") -> list[str]:
         return ["movie-v2 (text+voice)"]
 
-    def run(self, prompt: str, model: str = "movie-v2 (text+voice)", *args, **kwargs) -> PolyGenResponse:
+    def run(self, *args, **kwargs) -> PolyGenResponse:
         start = time.perf_counter()
         api_key = os.getenv("JSON2VIDEO_API_KEY")
+        model = kwargs.get("model", "movie-v2 (text+voice)")
+
+        # Extract the real prompt (avoid accidentally using task name "Video generation")
+        prompt = kwargs.get("prompt", "")
+        if not prompt:
+            for a in args:
+                if isinstance(a, str) and a.strip() and a.strip() not in ("Video", "Video generation", "movie-v2 (text+voice)"):
+                    prompt = a.strip()
+                    break
+        if not prompt:
+            prompt = "A cinematic modern tech showcase"
+
         if not api_key:
             return PolyGenResponse(
                 provider=self.name,
@@ -39,10 +51,20 @@ class Json2VideoProvider(BaseProvider):
                     "duration": 5,
                     "elements": [
                         {
+                            "type": "image",
+                            "prompt": prompt,
+                            "model": "flux-schnell",
+                            "zoom": 2,
+                        },
+                        {
                             "type": "text",
                             "text": prompt,
                             "style": "001",
-                        }
+                        },
+                        {
+                            "type": "voice",
+                            "text": prompt,
+                        },
                     ],
                 }
             ],
@@ -59,7 +81,6 @@ class Json2VideoProvider(BaseProvider):
                     error=f"Unexpected response from JSON2Video: {create_res.text}",
                 )
 
-            # Poll GET /v2/movies?project=<id> until finished
             for _ in range(40):
                 poll_res = requests.get(
                     API_BASE,
