@@ -4,6 +4,12 @@ from runwayml import RunwayML, TaskFailedError
 from providers.base import BaseProvider, PolyGenResponse
 
 
+VALID_RATIOS = {
+    "1280:720", "720:1280", "1920:1080", "1080:1920",
+    "960:960", "854:480", "480:854", "640:640",
+}
+
+
 class RunwayProvider(BaseProvider):
     name = "Runway ML"
     capabilities = {"Video": ["Video generation"]}
@@ -16,19 +22,24 @@ class RunwayProvider(BaseProvider):
     def list_models(self, modality: str = "Video", task: str = "Video generation") -> list[str]:
         return ["seedance2_5"]
 
-    def run(
-        self,
-        prompt: str,
-        model: str = "seedance2_5",
-        duration: int = 5,
-        ratio: str = "1280:720",
-        **kwargs,
-    ) -> PolyGenResponse:
+    def run(self, prompt: str, model: str = "seedance2_5", *args, **kwargs) -> PolyGenResponse:
         start = time.perf_counter()
         client = RunwayML()
+
+        # Safely coerce duration to int (default 5s)
+        raw_dur = kwargs.get("duration", 5)
+        try:
+            duration = int(raw_dur)
+        except (TypeError, ValueError):
+            duration = 5
+
+        # Safely enforce a valid Runway ratio
+        raw_ratio = kwargs.get("ratio", "1280:720")
+        ratio = raw_ratio if raw_ratio in VALID_RATIOS else "1280:720"
+
         try:
             task = client.text_to_video.create(
-                model=model,
+                model=model if model and model != "N/A" else "seedance2_5",
                 prompt_text=prompt,
                 ratio=ratio,
                 duration=duration,
