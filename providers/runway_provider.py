@@ -8,7 +8,7 @@ class RunwayProvider(BaseProvider):
     name = "Runway ML"
     capabilities = {"Video": ["Video generation"]}
     supported_modalities = ["Video"]
-    supported_tasks = ["Video generation"]
+    supported_tasks = {"Video": ["Video generation"]}
 
     def is_configured(self) -> bool:
         return bool(os.getenv("RUNWAYML_API_SECRET"))
