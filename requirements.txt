@@ -4,3 +4,4 @@ litellm==1.114.2
 openai==3.74.1
 python-dotenv==1.2.4
 streamlit==1.69.0
+runwayml

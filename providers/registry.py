@@ -1,3 +1,4 @@
+from providers.runway_provider import RunwayProvider
 import os, time
 from typing import List, Dict, Any
 from groq import Groq
@@ -113,7 +114,7 @@ def get_providers() -> Dict[str, BaseProvider]:
         StubProvider("Runway", "RUNWAY_API_KEY", {"Video": ["Video generation"]}),
     ]
     return {
-        p.name: p for p in providers + [LiteLLMProvider()]}
+        p.name: p for p in providers + [LiteLLMProvider(), RunwayProvider()]}
 
 
 class LiteLLMProvider(BaseProvider):
