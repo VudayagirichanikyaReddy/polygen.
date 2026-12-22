@@ -518,28 +518,3 @@ with st.expander("🎬 Generate Video Summary (Runway ML)", expanded=False):
             else:
                 st.video(vid_resp.text)
                 render_metrics(vid_resp)
-
-with st.expander("🎬 Generate Video Summary (Runway ML)", expanded=False):
-    raw_text = st.text_area("Paste text to summarize into a 5-second video:", key="vid_sum_input")
-    if st.button("Summarize & Generate Video", key="vid_sum_btn") and raw_text.strip():
-        runway = PROVIDERS.get("Runway ML")
-        groq = PROVIDERS.get("Groq")
-        if not runway or not runway.is_configured():
-            st.error("Runway ML is not configured. Add RUNWAYML_API_SECRET to your Secrets.")
-        else:
-            with st.spinner("1/2 Condensing text into a visual scene prompt via Groq..."):
-                scene_resp = groq.generate(
-                    f"Convert the following text into a vivid 1-sentence visual scene description for an AI video generator (max 300 chars, no quotes):\n\n{raw_text}",
-                    model="openai/gpt-oss-120b",
-                )
-                visual_prompt = scene_resp.text.strip()
-            st.info(f"**Visual Prompt:** {visual_prompt}")
-
-            with st.spinner("2/2 Rendering video with Runway ML (this usually takes 30–90s)..."):
-                vid_resp = runway.generate_text_to_video(visual_prompt)
-
-            if vid_resp.error:
-                st.error(vid_resp.error)
-            else:
-                st.video(vid_resp.text)
-                render_metrics(vid_resp)
