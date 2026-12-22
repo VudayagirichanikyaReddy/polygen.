@@ -1,4 +1,4 @@
-from providers.runway_provider import RunwayProvider
+from providers.json2video_provider import Json2VideoProvider
 import os, time
 from typing import List, Dict, Any
 from groq import Groq
@@ -113,7 +113,7 @@ def get_providers() -> Dict[str, BaseProvider]:
         StubProvider("ElevenLabs", "ELEVENLABS_API_KEY", {"Audio": ["Text to speech", "Speech to text"]}),
     ]
     return {
-        p.name: p for p in providers + [LiteLLMProvider(), RunwayProvider()] if p.name != "Runway"}
+        p.name: p for p in providers + [LiteLLMProvider(), Json2VideoProvider()] if p.name != "Runway"}
 
 
 class LiteLLMProvider(BaseProvider):
